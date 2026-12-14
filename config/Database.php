@@ -13,6 +13,8 @@ class Database
      */
     private function __construct()
     {
+        // La configuració de l'entorn té prioritat; aquests valors permeten
+        // iniciar l'exercici localment amb la configuració habitual de XAMPP.
         $host = getenv('DB_HOST') ?: '127.0.0.1';
         $database = getenv('DB_NAME') ?: 'mini_mvc';
         $username = getenv('DB_USER') ?: 'root';
@@ -23,6 +25,8 @@ class Database
         }
 
         $dsn = "mysql:host={$host};dbname={$database};charset=utf8mb4";
+        // Les excepcions fan que els errors arribin al tractament central i que
+        // totes les consultes retornin registres associatius per defecte.
         $this->connection = new PDO($dsn, $username, $password, [
             PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
             PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
@@ -35,6 +39,7 @@ class Database
      */
     public static function getInstance(): Database
     {
+        // Una sola instància conserva una única connexió durant aquesta petició.
         if (self::$instance === null) {
             self::$instance = new self();
         }
@@ -55,6 +60,7 @@ class Database
      */
     private function __clone()
     {
+        // El Singleton no es pot duplicar amb clone.
     }
 
     /**
@@ -62,6 +68,7 @@ class Database
      */
     public function __wakeup(): void
     {
+        // Tampoc no permetem crear una segona instància des d'un valor serialitzat.
         throw new LogicException('No es pot deserialitzar el Singleton Database.');
     }
 }

@@ -1,4 +1,5 @@
 :root {
+    /* Variables compartides perquè la paleta es pugui ajustar des d'un sol lloc. */
     --ink: #263a32;
     --muted: #718078;
     --forest: #244b3d;
@@ -32,6 +33,7 @@ h3,
 }
 
 .page-shell {
+    /* Reservem l'espai del footer fix perquè no tapi el final del contingut. */
     --footer-height: 4.5rem;
     display: flex;
     min-height: 100vh;
@@ -83,6 +85,7 @@ h3,
 }
 
 .hero-panel::after {
+    /* Decoració no interactiva: no ha de bloquejar els enllaços del banner. */
     position: absolute;
     top: -5.5rem;
     right: -3rem;
@@ -184,6 +187,7 @@ h3,
 }
 
 .task-list {
+    /* La graella manté una separació regular sense dependre de marges per fila. */
     display: grid;
     gap: .85rem;
 }
@@ -278,6 +282,7 @@ h3,
 }
 
 .modal-content {
+    /* El diàleg de confirmació conserva la mateixa superfície que la resta de targetes. */
     border: 1px solid var(--line);
     border-radius: 1rem;
     background: var(--surface);
@@ -352,6 +357,7 @@ h3,
 }
 
 @media (max-width: 575.98px) {
+    /* A mòbil el peu ocupa més alçada perquè els textos es distribueixen en dues línies. */
     .page-shell {
         --footer-height: 5.75rem;
     }
@@ -373,6 +379,7 @@ h3,
 }
 
 @media (prefers-reduced-motion: reduce) {
+    /* Respectem la preferència del sistema per reduir animacions i transicions. */
     *,
     *::before,
     *::after {

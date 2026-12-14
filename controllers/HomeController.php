@@ -20,7 +20,9 @@ class HomeController
      */
     public function notFound(): void
     {
+        // La mateixa vista cobreix tant les rutes incorrectes com els IDs inexistents.
         http_response_code(404);
+        // Mostrem només el camí, sense query string, per identificar què s'ha provat.
         $requestPath = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH);
 
         View::render('home/404', [

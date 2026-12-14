@@ -1,6 +1,8 @@
 <?php
+// Els valors per defecte permeten reutilitzar el layout en pàgines amb poca informació.
 $pageTitle = $pageTitle ?? 'Gestor de tasques';
 $breadcrumbs = $breadcrumbs ?? [];
+// getAll() consumeix els missatges perquè no reapareguin en una petició posterior.
 $flashMessages = FlashMessages::getAll();
 $alertTypes = [
     'success' => 'success',
@@ -40,6 +42,7 @@ $alertTypes = [
 
     <main class="container flex-grow-1 py-4 py-lg-5">
         <?php if ($breadcrumbs !== []): ?>
+            <!-- Les pàgines passen només els elements del fil que necessiten mostrar. -->
             <nav aria-label="Fil d'Ariadna" class="mb-4">
                 <ol class="breadcrumb">
                     <?php foreach ($breadcrumbs as $crumb): ?>

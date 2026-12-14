@@ -16,6 +16,7 @@ class View
             throw new RuntimeException('No s’ha trobat la vista sol·licitada.');
         }
 
+        // EXTR_SKIP evita que les dades de la vista sobreescriguin variables locals.
         extract($data, EXTR_SKIP);
         require $viewPath;
     }
@@ -25,6 +26,7 @@ class View
      */
     public static function escape(string $value): string
     {
+        // ENT_QUOTES protegeix tant els atributs HTML com el text davant cometes.
         return htmlspecialchars($value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
     }
 

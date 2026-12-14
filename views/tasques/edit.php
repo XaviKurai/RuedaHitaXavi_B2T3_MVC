@@ -1,4 +1,7 @@
-<?php require __DIR__ . '/../layouts/header.php'; ?>
+<?php
+// El controlador comprova l'ID i passa el nom actual abans de renderitzar el formulari.
+require __DIR__ . '/../layouts/header.php';
+?>
 
 <section class="form-panel">
     <span class="eyebrow">Tasca #<?= (int) $id ?></span>
@@ -12,6 +15,7 @@
     <form method="post" action="<?= View::escape(View::url('/tasques/' . (int) $id)) ?>">
         <div class="mb-4">
             <label class="form-label fw-semibold" for="nom">Nom de la tasca</label>
+            <!-- El valor i l'acció s'escapen o es converteixen abans de generar HTML. -->
             <input class="form-control form-control-lg" id="nom" name="nom" type="text" maxlength="255" value="<?= View::escape($name) ?>" required autofocus>
             <div class="form-text">Fins a 255 caràcters.</div>
         </div>

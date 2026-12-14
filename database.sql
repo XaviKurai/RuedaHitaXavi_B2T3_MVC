@@ -1,4 +1,4 @@
--- Crea la base de dades i la taula del gestor de tasques.
+-- Preparació no destructiva: IF NOT EXISTS conserva la base de dades i les tasques existents.
 CREATE DATABASE IF NOT EXISTS mini_mvc
     CHARACTER SET utf8mb4
     COLLATE utf8mb4_unicode_ci;
@@ -10,7 +10,8 @@ CREATE TABLE IF NOT EXISTS tasques (
     nom VARCHAR(255) NOT NULL
 ) ENGINE=InnoDB;
 
--- Afegeix les dades d'exemple només si encara no hi són.
+-- Cada tasca d'exemple s'insereix només quan no hi ha cap fila amb el mateix nom.
+-- Així es pot tornar a executar aquest fitxer sense duplicar les dades inicials.
 INSERT INTO tasques (nom)
 SELECT 'Comprar pa'
 WHERE NOT EXISTS (SELECT 1 FROM tasques WHERE nom = 'Comprar pa');

@@ -1,4 +1,7 @@
-<?php require __DIR__ . '/../layouts/header.php'; ?>
+<?php
+// La pàgina d'inici només presenta l'aplicació i enllaça amb el llistat principal.
+require __DIR__ . '/../layouts/header.php';
+?>
 
 <section class="hero-panel p-4 p-lg-5 mb-4">
     <div class="row align-items-center g-4">

@@ -1,4 +1,7 @@
-<?php require __DIR__ . '/../layouts/header.php'; ?>
+<?php
+// Si la validació falla, el controlador torna a aquesta plantilla amb el text original.
+require __DIR__ . '/../layouts/header.php';
+?>
 
 <section class="form-panel">
     <span class="eyebrow">Nova tasca</span>
@@ -12,6 +15,7 @@
     <form method="post" action="<?= View::escape(View::url('/tasques')) ?>">
         <div class="mb-4">
             <label class="form-label fw-semibold" for="nom">Nom de la tasca</label>
+            <!-- maxlength millora l'entrada al navegador; Validator aplica la mateixa regla al servidor. -->
             <input class="form-control form-control-lg" id="nom" name="nom" type="text" maxlength="255" value="<?= View::escape($name) ?>" required autofocus>
             <div class="form-text">Fins a 255 caràcters.</div>
         </div>

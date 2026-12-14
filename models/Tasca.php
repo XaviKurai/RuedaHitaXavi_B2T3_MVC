@@ -20,6 +20,7 @@ class Tasca
      */
     public function getAll(): array
     {
+        // No hi ha dades d'usuari en aquesta consulta; l'ordre manté les noves al davant.
         $statement = $this->db->query('SELECT id, nom FROM tasques ORDER BY id DESC');
 
         return $statement->fetchAll();
@@ -30,6 +31,7 @@ class Tasca
      */
     public function find(int $id): ?array
     {
+        // Els valors s'envien separats del SQL per evitar concatenar dades d'entrada.
         $statement = $this->db->prepare('SELECT id, nom FROM tasques WHERE id = :id');
         $statement->execute(['id' => $id]);
         $task = $statement->fetch();
@@ -42,6 +44,7 @@ class Tasca
      */
     public function create(string $nom): int
     {
+        // El model rep el nom ja validat pel controlador.
         $statement = $this->db->prepare('INSERT INTO tasques (nom) VALUES (:nom)');
         $statement->execute(['nom' => $nom]);
 
@@ -53,6 +56,8 @@ class Tasca
      */
     public function update(int $id, string $nom): bool
     {
+        // execute() indica si la consulta s'ha executat; el controlador ja ha
+        // comprovat que la tasca existeix abans d'arribar aquí.
         $statement = $this->db->prepare('UPDATE tasques SET nom = :nom WHERE id = :id');
 
         return $statement->execute([
@@ -69,6 +74,7 @@ class Tasca
         $statement = $this->db->prepare('DELETE FROM tasques WHERE id = :id');
         $statement->execute(['id' => $id]);
 
+        // rowCount() permet distingir una eliminació real d'una tasca absent.
         return $statement->rowCount() > 0;
     }
 }

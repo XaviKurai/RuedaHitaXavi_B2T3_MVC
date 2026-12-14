@@ -1,4 +1,7 @@
-<?php require __DIR__ . '/../layouts/header.php'; ?>
+<?php
+// Aquesta pàgina és genèrica: els detalls de la fallada queden només al registre PHP.
+require __DIR__ . '/../layouts/header.php';
+?>
 
 <section class="empty-state text-center">
     <span class="error-code"><i class="bi bi-exclamation-triangle" aria-hidden="true"></i></span>

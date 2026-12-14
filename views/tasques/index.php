@@ -1,4 +1,7 @@
-<?php require __DIR__ . '/../layouts/header.php'; ?>
+<?php
+// El controlador ja ha carregat les tasques; aquí només decidim com presentar-les.
+require __DIR__ . '/../layouts/header.php';
+?>
 
 <div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-3 mb-4">
     <div>
@@ -12,6 +15,7 @@
 </div>
 
 <?php if ($tasks === []): ?>
+    <?php // L'estat buit evita deixar la pàgina sense una acció útil quan no hi ha registres. ?>
     <section class="empty-state">
         <i class="bi bi-inbox empty-icon" aria-hidden="true"></i>
         <h2 class="h4 mt-3">Encara no hi ha tasques</h2>
@@ -19,6 +23,7 @@
         <a class="btn btn-primary" href="<?= View::escape(View::url('/tasques/create')) ?>">Crear una tasca</a>
     </section>
 <?php else: ?>
+    <?php // Cada fila té el seu ID a les accions, però comparteix el mateix modal de confirmació. ?>
     <div class="task-list">
         <?php foreach ($tasks as $task): ?>
             <article class="task-card">
@@ -44,6 +49,7 @@
 
 <div class="modal fade" id="deleteTaskModal" tabindex="-1" aria-labelledby="deleteTaskTitle" aria-describedby="deleteTaskMessage" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
+        <!-- El formulari s'envia per POST; JavaScript només hi posa la URL de la tasca escollida. -->
         <form class="modal-content" id="deleteTaskForm" method="post">
             <div class="modal-header">
                 <h2 class="modal-title fs-5" id="deleteTaskTitle">Confirma l'eliminació</h2>

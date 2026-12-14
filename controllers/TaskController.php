@@ -51,6 +51,8 @@ class TaskController
         $error = Validator::validateName($name);
 
         if ($error !== null) {
+            // Es torna a renderitzar el formulari perquè l'usuari pugui corregir-lo
+            // sense perdre el text que havia introduït.
             $this->renderCreateForm($name, $error);
             return;
         }
@@ -59,6 +61,7 @@ class TaskController
             $this->getTaskModel()->create(trim($name));
             FlashMessages::add('success', 'La tasca s’ha creat correctament.');
         } catch (PDOException $exception) {
+            // Guardem el detall tècnic al servidor i mostrem un missatge entenedor.
             error_log('No s’ha pogut crear la tasca: ' . $exception->getMessage());
             FlashMessages::add('error', 'No s’ha pogut desar la tasca. Torna-ho a provar.');
         }
@@ -71,6 +74,7 @@ class TaskController
      */
     public function edit(string $id): void
     {
+        // Primer validem el format i després comprovem l'existència a la base de dades.
         $taskId = Validator::validateId($id);
 
         if ($taskId === null) {
@@ -93,6 +97,7 @@ class TaskController
      */
     public function update(string $id): void
     {
+        // No intentem modificar una tasca amb un identificador invàlid o inexistent.
         $taskId = Validator::validateId($id);
 
         if ($taskId === null) {
@@ -111,6 +116,7 @@ class TaskController
         $error = Validator::validateName($name);
 
         if ($error !== null) {
+            // En una validació fallida es manté el valor enviat per facilitar-ne la correcció.
             $this->renderEditForm($taskId, $name, $error);
             return;
         }
@@ -122,6 +128,7 @@ class TaskController
                 FlashMessages::add('error', 'No s’ha pogut actualitzar la tasca.');
             }
         } catch (PDOException $exception) {
+            // No exposem l'excepció PDO a la pàgina.
             error_log('No s’ha pogut actualitzar la tasca: ' . $exception->getMessage());
             FlashMessages::add('error', 'No s’ha pogut actualitzar la tasca. Torna-ho a provar.');
         }
@@ -134,6 +141,7 @@ class TaskController
      */
     public function delete(string $id): void
     {
+        // La ruta només accepta POST: l'ID també es valida abans de tocar les dades.
         $taskId = Validator::validateId($id);
 
         if ($taskId === null) {
@@ -168,6 +176,7 @@ class TaskController
     private function getTaskModel(): Tasca
     {
         if ($this->taskModel === null) {
+            // La connexió Singleton es comparteix amb el model creat per aquest controlador.
             $connection = Database::getInstance()->getConnection();
             $this->taskModel = new Tasca($connection);
         }
@@ -182,6 +191,7 @@ class TaskController
     {
         $name = $_POST['nom'] ?? '';
 
+        // Un camp manipulat com a array no s'ha de convertir ni passar com a nom vàlid.
         return is_string($name) ? $name : '';
     }
 
@@ -225,6 +235,7 @@ class TaskController
      */
     private function redirect(string $path): void
     {
+        // El patró POST/Redirect/GET evita repetir el formulari en actualitzar la pàgina.
         header('Location: ' . View::url($path));
         exit;
     }

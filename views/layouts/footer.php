@@ -8,6 +8,7 @@
 </div>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
 <script>
+    // El modal és únic per a la llista; cada botó n'actualitza el destí i el nom.
     const deleteTaskModal = document.getElementById('deleteTaskModal');
 
     if (deleteTaskModal) {
@@ -16,6 +17,7 @@
             const form = deleteTaskModal.querySelector('#deleteTaskForm');
 
             form.action = trigger.getAttribute('data-delete-url');
+            // textContent mostra el nom com a text i no interpreta possibles etiquetes HTML.
             deleteTaskModal.querySelector('#deleteTaskName').textContent =
                 trigger.getAttribute('data-task-name');
         });

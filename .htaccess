@@ -1,10 +1,12 @@
 Options -Indexes
 RewriteEngine On
 
-# No es pot accedir directament a les carpetes internes.
+# Evita que Apache mostri el contingut de directoris sense un fitxer d'índex.
+# Les carpetes de codi intern només s'han de carregar des del front controller.
 RewriteRule ^(config|controllers|models|helpers|views)(/|$) - [F,L]
 
-# Les peticions que no corresponen a fitxers reals passen pel router.
+# CSS, imatges i altres fitxers existents se serveixen directament.
+# La resta de peticions passen per index.php perquè Router resolgui la ruta.
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME} !-d
 RewriteRule ^ index.php [QSA,L]

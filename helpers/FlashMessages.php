@@ -12,6 +12,7 @@ class FlashMessages
      */
     public static function add(string $type, string $message): void
     {
+        // Acceptem només els tipus que el layout sap convertir en alertes Bootstrap.
         if (!in_array($type, self::TYPES, true)) {
             throw new InvalidArgumentException('El tipus de missatge flash no és vàlid.');
         }
@@ -35,6 +36,7 @@ class FlashMessages
             throw new LogicException('Cal iniciar la sessió abans de llegir missatges flash.');
         }
 
+        // Llegir-los també els consumeix: un missatge només apareix a la pàgina següent.
         $messages = $_SESSION['flash'] ?? [];
         unset($_SESSION['flash']);
 
