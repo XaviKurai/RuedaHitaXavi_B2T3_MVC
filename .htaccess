@@ -1,0 +1,10 @@
+Options -Indexes
+RewriteEngine On
+
+# No es pot accedir directament a les carpetes internes.
+RewriteRule ^(config|controllers|models|helpers|views)(/|$) - [F,L]
+
+# Les peticions que no corresponen a fitxers reals passen pel router.
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^ index.php [QSA,L]
